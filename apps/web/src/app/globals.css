@@ -9,7 +9,8 @@
   --card-foreground: 222 47% 11%;
   --popover: 0 0% 100%;
   --popover-foreground: 222 47% 11%;
-  --primary: 239 84% 67%;
+  /* indigo-600 (#4f46e5): white-on-primary ≈ 6.3:1, clears WCAG AA. */
+  --primary: 243 75% 59%;
   --primary-foreground: 0 0% 100%;
   --secondary: 210 40% 96%;
   --secondary-foreground: 222 47% 11%;
@@ -21,7 +22,7 @@
   --destructive-foreground: 0 0% 100%;
   --border: 214 32% 91%;
   --input: 214 32% 91%;
-  --ring: 239 84% 67%;
+  --ring: 243 75% 59%;
   --radius: 0.75rem;
 }
 

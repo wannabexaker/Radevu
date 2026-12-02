@@ -63,7 +63,7 @@ export function Features(): JSX.Element {
     <section className="px-4 py-12 md:px-8 md:py-20" id="features">
       <div className="mx-auto flex max-w-6xl flex-col gap-8">
         <div className="max-w-[900px]">
-          <p className="text-sm font-semibold uppercase text-indigo-500">
+          <p className="text-sm font-semibold uppercase text-indigo-600">
             Τι κάνει
           </p>
           <h2 className="mt-3 text-3xl font-bold leading-tight text-slate-900 md:text-4xl">

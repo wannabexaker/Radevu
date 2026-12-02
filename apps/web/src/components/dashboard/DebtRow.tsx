@@ -63,7 +63,7 @@ export function DebtRow({
     <article className="rounded-xl border border-slate-200 bg-white p-4">
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
-          <p className="text-sm font-medium text-indigo-500">
+          <p className="text-sm font-medium text-indigo-600">
             {formatDateTime(appointment.startsAt, timezone)}
           </p>
           <h3 className="mt-1 truncate text-base font-semibold text-slate-900">

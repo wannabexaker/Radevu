@@ -111,7 +111,7 @@ export function Hero(): JSX.Element {
                 >
                   <div className="flex items-center justify-between gap-3">
                     <div>
-                      <p className="text-sm font-medium text-indigo-500">
+                      <p className="text-sm font-medium text-indigo-600">
                         {time}
                       </p>
                       <p className="mt-1 font-semibold text-slate-900">

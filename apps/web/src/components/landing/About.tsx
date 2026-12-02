@@ -8,7 +8,7 @@ export function About(): JSX.Element {
     <section className="bg-slate-50 px-4 py-12 md:px-8 md:py-20" id="about">
       <div className="mx-auto flex max-w-6xl flex-col gap-6">
         <div className="max-w-2xl">
-          <p className="text-sm font-semibold uppercase text-indigo-500">
+          <p className="text-sm font-semibold uppercase text-indigo-600">
             Σχετικά
           </p>
           <h2 className="mt-3 text-3xl font-bold leading-tight text-slate-900 md:text-4xl">

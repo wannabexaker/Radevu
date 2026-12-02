@@ -72,7 +72,7 @@ export function Contact(): JSX.Element {
     <section className="px-4 py-12 md:px-8 md:py-20" id="contact">
       <div className="mx-auto grid max-w-6xl gap-8 lg:grid-cols-[0.85fr_1.15fr] lg:items-start">
         <div className="flex flex-col gap-4">
-          <p className="text-sm font-semibold uppercase text-indigo-500">
+          <p className="text-sm font-semibold uppercase text-indigo-600">
             Επικοινωνία
           </p>
           <h2 className="text-3xl font-bold leading-tight text-slate-900 md:text-4xl">
