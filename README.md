@@ -2,6 +2,8 @@
 
 Mobile-first booking, customer communication, and daily management for Greek service professionals
 
+Live: https://radevu.olamov.com
+
 ## Overview
 
 Appointment-based professionals get a shareable public page and a private dashboard for running their day. A customer opens the page from a phone, checks services and availability, books a time, receives confirmation, and can continue the conversation around that appointment. The owner controls the public profile, schedule, customer history, unpaid balances, reminders, and appointment communication from the same application. The product is focused on booking and follow-up, not generic website building or enterprise CRM.
@@ -98,7 +100,7 @@ Radevu/
 ├── packages/shared/           — Shared validation and date helpers
 ├── infra/                     — Local and production Compose configuration
 ├── scripts/                   — Database, deployment, and maintenance tools
-├── docs/                      — Architecture, API, design, and operations docs
+├── docs/                      — API, architecture, design, Cloudflare, and email docs
 └── .github/workflows/         — ARM64 image build and GHCR publishing
 ```
 
