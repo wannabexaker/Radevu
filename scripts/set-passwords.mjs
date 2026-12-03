@@ -12,7 +12,7 @@ import { pathToFileURL } from "node:url";
 //
 //   Local:  DATABASE_URL="postgresql://radevu:radevu_dev_password@localhost:5433/radevu?schema=public" \
 //             node scripts/set-passwords.mjs
-//   Pi:     (run inside the compose network — see docs/ops/rotate-owner-passwords.md)
+//   Pi:     (run inside the compose network — see .scratch/rotate-owner-passwords.md)
 //
 // For each owner it uses SEED_<NAME>_PASSWORD from the environment if set,
 // otherwise it generates a strong random password. The list is printed once.
@@ -36,7 +36,7 @@ if (existsSync(envUrl)) {
 }
 
 if (!process.env.DATABASE_URL) {
-  console.error("[set-passwords] DATABASE_URL is not set. See docs/ops/rotate-owner-passwords.md");
+  console.error("[set-passwords] DATABASE_URL is not set. See .scratch/rotate-owner-passwords.md");
   process.exit(1);
 }
 

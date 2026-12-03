@@ -107,7 +107,7 @@ Radevu/
 - Paid and unpaid states provide balance tracking; the application does not process card payments.
 - Local Docker exposes PostgreSQL on `localhost:5433` and Redis on `localhost:6379`; the project helper scripts adapt `infra/.env` automatically.
 - `BETTER_AUTH_URL` must be `http://localhost:3000` locally. A production URL causes authenticated e2e requests to fail with `403`.
-- Production seeds require secret `SEED_*_PASSWORD` values. Password rotation is documented in [`docs/ops/rotate-owner-passwords.md`](docs/ops/rotate-owner-passwords.md).
+- Production seeds require secret `SEED_*_PASSWORD` values.
 - Timestamps are stored in UTC and rendered in each business timezone.
 - Pushes to `main` build a `linux/arm64` image and publish `latest` plus SHA tags to GHCR.
 - Deployment and operations references live in [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md), [`docs/API.md`](docs/API.md), [`docs/CLOUDFLARE.md`](docs/CLOUDFLARE.md), and [`infra/SETUP.md`](infra/SETUP.md).

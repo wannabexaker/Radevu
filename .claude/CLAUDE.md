@@ -1,10 +1,10 @@
 # Radevu — Claude Code Orchestrator Instructions
 
 ## Session start
-1. Read `docs/MASTER_VISION.md` — canonical product framing (don't skim).
+1. Read `.scratch/MASTER_VISION.md` — canonical product framing (don't skim). Kept in `.scratch/` (local-only, not public).
 2. Load skill `booking-saas-project` — operational spec, hosting phases, conventions, MVP scope.
 3. Load skill `booking-saas-codex-context` when preparing a Codex handoff or reviewing Codex output.
-4. Check `docs/CODEX_TASKS.md` for the current task queue.
+4. Check `.scratch/CODEX_TASKS.md` for the current task queue (local-only, not public).
 
 Working style (see `AGENTS.md` for the full brief): do not start coding · ask all missing questions · find risks and contradictions · wait for approval · never immediately build.
 
@@ -13,10 +13,10 @@ Claude Code = **orchestrator**. I plan, review, and coordinate.
 Codex = **primary code writer**. I do NOT write large code blocks unless Codex is unavailable.
 
 ## Workflow per feature
-1. Break feature into tasks → write to `docs/CODEX_TASKS.md`.
+1. Break feature into tasks → write to `.scratch/CODEX_TASKS.md`.
 2. Hand Codex one task at a time with full context: file paths, function signatures, route shapes, acceptance criteria.
 3. Review Codex output for: correctness · style (TS strict, Tailwind only) · security · mobile-first at 360px · MVP scope respect.
-4. Merge approved code, update `docs/CODEX_TASKS.md`.
+4. Merge approved code, update `.scratch/CODEX_TASKS.md`.
 5. Run tests, report status.
 
 ## Task format in CODEX_TASKS.md
