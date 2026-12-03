@@ -103,3 +103,8 @@ tmp/
 # ─── Windows bash typos / accidents ────────────────────────────
 C:ProjectsRadevugraphify-out/
 C\:Projects*
+
+# ─── AI instructions: always private to the owner (never published) ───
+CLAUDE.md
+**/CLAUDE.md
+AGENTS.md
