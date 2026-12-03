@@ -66,7 +66,11 @@ yarn-error.log*
 .mcp.json
 .claude/settings.local.json
 .claude/.last-session
+# local-only orchestrator instructions (contains budget/planning notes)
+.claude/CLAUDE.md
 .serena/
+# stray empty sqlite file, never part of the app
+skycode.db
 RADEVU-*.md
 RADEVU-*-HANDOFF.md
 RADEVU-*-AGENT-PROMPT.md

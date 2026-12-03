@@ -100,7 +100,7 @@ Radevu/
 ├── packages/shared/           — Shared validation and date helpers
 ├── infra/                     — Local and production Compose configuration
 ├── scripts/                   — Database, deployment, and maintenance tools
-├── docs/                      — API, architecture, design, Cloudflare, and email docs
+├── docs/                      — API, architecture, and design docs
 └── .github/workflows/         — ARM64 image build and GHCR publishing
 ```
 
@@ -112,5 +112,5 @@ Radevu/
 - Production seeds require secret `SEED_*_PASSWORD` values.
 - Timestamps are stored in UTC and rendered in each business timezone.
 - Pushes to `main` build a `linux/arm64` image and publish `latest` plus SHA tags to GHCR.
-- Deployment and operations references live in [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md), [`docs/API.md`](docs/API.md), [`docs/CLOUDFLARE.md`](docs/CLOUDFLARE.md), and [`infra/SETUP.md`](infra/SETUP.md).
+- Deployment and operations references live in [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md), [`docs/API.md`](docs/API.md), and [`infra/SETUP.md`](infra/SETUP.md).
 - © 2026 Ioannis Dimos. All rights reserved — this is original work and copying, modification, or redistribution is not permitted without written permission. See [`LICENSE`](LICENSE).

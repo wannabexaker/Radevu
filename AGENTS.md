@@ -30,7 +30,7 @@ pnpm workspace, Node ≥ 22, `pnpm@9.15.0`.
   source; note the `.js` import extensions).
 - `packages/email` — React Email templates + Resend senders.
 - `infra/` — Docker Compose files and ops scripts.
-- `docs/` — `ARCHITECTURE.md`, `API.md`, `CLOUDFLARE.md`, `EMAIL_SETUP.md`.
+- `docs/` — `ARCHITECTURE.md`, `API.md`, `DESIGN.md`.
 - `.scratch/` — gitignored working files (plans, prompts, hand-offs, local creds).
 
 ## Stack

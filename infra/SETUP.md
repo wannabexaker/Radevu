@@ -88,7 +88,7 @@ openssl rand -base64 32     # → POSTGRES_PASSWORD
 openssl rand -hex 32        # → BETTER_AUTH_SECRET
 ```
 
-For RESEND_API_KEY: sign up at https://resend.com (free, no CC), create an API key, paste it. For domain-authenticated sending, follow `docs/EMAIL_SETUP.md`.
+For RESEND_API_KEY: sign up at https://resend.com (free, no CC), create an API key, paste it. For domain-authenticated sending, follow `.scratch/EMAIL_SETUP.md` (local-only runbook).
 
 ## 6. GHCR pull permission
 
@@ -168,7 +168,7 @@ pnpm --filter @radevu/db exec prisma db seed
 
 ## 12. Cloudflare Tunnel
 
-When `radevu.gr` is registered and nameservers point to Cloudflare, follow `docs/CLOUDFLARE.md`. Keep this setup LAN-only until that runbook is complete.
+When `radevu.gr` is registered and nameservers point to Cloudflare, follow `.scratch/CLOUDFLARE.md` (local-only runbook). Keep this setup LAN-only until that runbook is complete.
 
 ## 13. Production hardening reference
 

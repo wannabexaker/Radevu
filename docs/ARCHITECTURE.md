@@ -4,7 +4,7 @@ Source of truth for system boundaries, request flow, and data flow. Update on ev
 
 ## 1. System overview
 
-Single Next.js 15 app handling both the public booking pages (subdomain or subpath) and the owner dashboard. Backed by PostgreSQL 16 (Prisma) and Redis 7 (sessions, rate limit, reminder queue). Deployed via Coolify in a Docker container on a Raspberry Pi 4 during Beta Phase 0–1 and on Hetzner CAX21 in Production.
+Single Next.js 15 app handling both the public booking pages (subdomain or subpath) and the owner dashboard. Backed by PostgreSQL 16 (Prisma) and Redis 7 (sessions, rate limit, reminder queue). Deployed as a prebuilt `linux/arm64` image: GitHub Actions publishes it to GHCR and the Pi pulls and recreates the container with `infra/update.sh`. It runs today on a Raspberry Pi 4 behind a Cloudflare Tunnel; Hetzner CAX21 is the planned production target.
 
 Email (Resend) and Cloudflare DNS/Tunnel are the only external dependencies. Both are reached over outbound HTTPS — no inbound ports need to be open on the host.
 
@@ -16,7 +16,7 @@ Email (Resend) and Cloudflare DNS/Tunnel are the only external dependencies. Bot
 | `packages/db` | Prisma schema + generated client. Single source of truth for the data model. |
 | `packages/email` | React Email templates + Resend sender. |
 | `packages/shared` | Cross-cutting TS types, zod validation schemas, constants. |
-| `infra/` | docker-compose, Coolify configs, backup scripts, cloudflared template. |
+| `infra/` | docker-compose, the `update.sh` deploy script, backup script, cloudflared template. |
 
 ## 3. Routing modes (env-driven)
 
@@ -24,14 +24,14 @@ Controlled by `ROUTING_MODE`:
 
 | Mode | Public URL | Dashboard URL | Triggered in |
 |------|------------|---------------|--------------|
-| `subpath` | `http://radevu.local:3000/<slug>` | `http://radevu.local:3000/dashboard` | Beta Phase 0 (LAN-only) |
-| `subdomain` | `https://<slug>.radevu.gr` | `https://dashboard.radevu.gr` | Beta Phase 1+, Production |
+| `subpath` | `https://radevu.olamov.com/<slug>` | `https://radevu.olamov.com/dashboard` | Current beta (Pi + Cloudflare Tunnel); local dev uses `localhost:3000` |
+| `subdomain` | `https://<slug>.radevu.gr` | `https://dashboard.radevu.gr` | Planned (not active) once `radevu.gr` is registered |
 
 Middleware in `apps/web/middleware.ts` reads `Host` header (subdomain mode) or first path segment (subpath mode) and rewrites to the appropriate `app/[business]/...` or `app/dashboard/...` route group. Code must never hardcode the domain or the mode — both come from env.
 
-## 4. Subdomain routing (Beta Phase 1+)
+## 4. Subdomain routing (planned)
 
-Cloudflare wildcard DNS record: `*.radevu.gr → tunnel UUID`. `cloudflared` on the Pi forwards to `localhost:3000`. Middleware extracts subdomain, looks up business by slug, attaches to request context.
+Not active yet. When `radevu.gr` is registered: a Cloudflare wildcard DNS record `*.radevu.gr → tunnel UUID`, with `cloudflared` on the Pi forwarding to `localhost:3000`. Middleware extracts the subdomain, looks up the business by slug, and attaches it to the request context. Today the Tunnel serves `radevu.olamov.com` in subpath mode.
 
 Reserved subdomains never routed to a business: `www`, `app`, `api`, `admin`, `dashboard`, `mail`, `status`, `radevu`.
 
@@ -53,7 +53,7 @@ Email/password sign-in responses schedule a fire-and-forget security audit in Po
 
 ## 6. Booking flow (end-to-end)
 
-1. Customer opens `<slug>.radevu.gr` (or `radevu.local:3000/<slug>` in Beta Phase 0).
+1. Customer opens `radevu.olamov.com/<slug>` (or `localhost:3000/<slug>` in local dev).
 2. SSR: business profile + services + working hours rendered server-side.
 3. Customer picks service → booking modal shows a month calendar with per-day availability density dots.
 4. Customer picks date → `GET /api/v1/businesses/:id/availability?service_id&date` returns free slots.
@@ -124,22 +124,22 @@ Models (Phase 1):
 |-----|-----|-------|-------|--------|---------------|
 | Dev (laptop) | Docker Postgres | Docker Redis | Resend test key | `localhost` | `subpath` |
 | Beta Phase 0 (Pi LAN) | Pi Postgres | Pi Redis | Resend live | `radevu.local` | `subpath` |
-| Beta Phase 1 (Pi + Tunnel) | Pi Postgres | Pi Redis | Resend live | `radevu.gr` | `subdomain` |
-| Production (Hetzner) | Hetzner Postgres | Hetzner Redis | Resend live | `radevu.gr` | `subdomain` |
+| Beta — current (Pi + Tunnel) | Pi Postgres | Pi Redis | Resend live | `radevu.olamov.com` | `subpath` |
+| Production — planned (Hetzner) | Hetzner Postgres | Hetzner Redis | Resend live | `radevu.gr` | `subdomain` |
 
 All env vars listed in `infra/.env.example`.
 
 ## 10. Backup strategy
 
-Beta Phase 0–1 (Pi): nightly cron at 03:15 → `pg_dump` to `/mnt/backup/radevu/postgres/daily/YYYY-MM-DD.sql.gz` and `tar` of `/srv/radevu/uploads/` to `/mnt/backup/radevu/uploads/daily/YYYY-MM-DD.tar.gz`. Both on the external USB SSD. Retention: 30 daily, 12 monthly. See `infra/backup.sh`.
+Pi: nightly cron at 03:15 runs `infra/backup.sh`, which `pg_dump`s the database and `tar`s `/srv/radevu/uploads/` into `$BACKUP_ROOT/{postgres,uploads}/daily/YYYY-MM-DD.*`. `BACKUP_ROOT` is currently `~/backups/radevu` on the SD card; there is no external drive yet. Retention: 30 daily, 12 monthly.
 
-Production: same script + weekly rsync to Hetzner Storage Box.
+An offsite or external-drive copy (and a Hetzner Storage Box in production) is a planned improvement.
 
 ## 11. Deploy topology
 
-Coolify watches GitHub repo `main` branch. On push: pull → build (Next.js standalone) → swap container. Zero-downtime if RAM allows; brief restart otherwise.
+GitHub Actions builds a `linux/arm64` image on every push to `main` and publishes it to GHCR with `latest`, the package version, and a `sha-` tag. On the Pi, `infra/update.sh` pulls the image, applies pending Prisma migrations with a one-off container, recreates the `web` service, and health-checks `/api/health`. There is no build on the Pi.
 
-Postgres and Redis are persistent Coolify services with named Docker volumes; they don't restart on app deploys.
+Postgres and Redis run as separate Compose services with named Docker volumes; they are not recreated on app deploys.
 
 ## 12. File storage
 
