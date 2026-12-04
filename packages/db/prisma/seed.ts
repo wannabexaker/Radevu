@@ -180,13 +180,13 @@ function seedSpecs(): BusinessSeedSpec[] {
     {
       businessName: "Δέσποινα - Φιλόλογος",
       category: "Εκπαίδευση",
-      contactEmail: "dimos.is.dev+despoina@gmail.com",
+      contactEmail: "demo.owner1@example.com",
       contactPhone: "6900001001",
       description:
         "Ιδιαίτερα μαθήματα φιλολογικών για Γυμνάσιο, Λύκειο και Πανελλήνιες — αρχαία, έκθεση, νεοελληνική γλώσσα και λογοτεχνία — με μέθοδο, υπομονή και προσωπικό πρόγραμμα για κάθε μαθητή.",
       logoUrl: null,
       mapsUrl: null,
-      ownerEmail: "dimos.is.dev+despoina@gmail.com",
+      ownerEmail: "demo.owner1@example.com",
       ownerPassword: demoPassword(
         "SEED_DESPOINA_PASSWORD",
         "DespoinaDev2026!"
@@ -225,13 +225,13 @@ function seedSpecs(): BusinessSeedSpec[] {
     {
       businessName: "Ιωάννης - Τεχνικός δικτύων",
       category: "Τεχνολογία",
-      contactEmail: "dimos.is.dev+ioannis@gmail.com",
+      contactEmail: "demo.owner2@example.com",
       contactPhone: "6900001002",
       description:
         "Εγκατάσταση και επισκευή δικτύων για σπίτι και επιχείρηση — δρομολογητές, μεταγωγείς, WiFi χωρίς νεκρές ζώνες, ρύθμιση VPN και τείχους προστασίας, φραγή διαφημίσεων (Pi-hole). Γρήγορες, αξιόπιστες λύσεις.",
       logoUrl: null,
       mapsUrl: null,
-      ownerEmail: "dimos.is.dev+ioannis@gmail.com",
+      ownerEmail: "demo.owner2@example.com",
       ownerPassword: demoPassword("SEED_IOANNIS_PASSWORD", "IoannisDev2026!"),
       // Unsplash stable ID verified with HEAD on 2026-05-22.
       photoUrl:
@@ -272,13 +272,13 @@ function seedSpecs(): BusinessSeedSpec[] {
     {
       businessName: "Αντώνης - Αυτοκίνητα & Μηχανές",
       category: "Αυτοκίνητα",
-      contactEmail: "dimos.is.dev+antonis@gmail.com",
+      contactEmail: "demo.owner3@example.com",
       contactPhone: "6900001003",
       description:
         "Αγοραπωλησίες αυτοκινήτων & μηχανών, μεταχειρισμένες ευκαιρίες, έλεγχος και επισκευή με έμπειρους μηχανικούς, εύρεση ανταλλακτικών και βελτιώσεις.",
       logoUrl: null,
       mapsUrl: null,
-      ownerEmail: "dimos.is.dev+antonis@gmail.com",
+      ownerEmail: "demo.owner3@example.com",
       ownerPassword: demoPassword(
         "SEED_ANTONIS_PASSWORD",
         "AntonisDev2026!"
@@ -321,13 +321,13 @@ function seedSpecs(): BusinessSeedSpec[] {
     {
       businessName: "Ματίνα - Σπιτικές πίτες & φαγητά",
       category: "Φαγητό",
-      contactEmail: "dimos.is.dev+matina@gmail.com",
+      contactEmail: "demo.owner4@example.com",
       contactPhone: "6900001004",
       description:
         "Γιαγιά 90 ετών από τη Ζίτσα, με γιαννιώτικες σπιτικές συνταγές. Σπανακόπιτες, τυρόπιτες, γεμιστά, μπριζόλες και υπέροχα σπιτικά φαγητά κατά παραγγελία.",
       logoUrl: null,
       mapsUrl: "https://maps.google.com/?q=Zitsa+Ioannina",
-      ownerEmail: "dimos.is.dev+matina@gmail.com",
+      ownerEmail: "demo.owner4@example.com",
       ownerPassword: demoPassword("SEED_MATINA_PASSWORD", "MatinaDev2026!"),
       photoUrl:
         "https://images.unsplash.com/photo-1547592180-85f173990554?w=1200&q=70",
@@ -367,13 +367,13 @@ function seedSpecs(): BusinessSeedSpec[] {
     {
       businessName: "Αγγελική - Χειροποίητα στολίδια & διακόσμηση",
       category: "Χειροτεχνία",
-      contactEmail: "dimos.is.dev+aggeliki@gmail.com",
+      contactEmail: "demo.owner5@example.com",
       contactPhone: "6900001005",
       description:
         "Χειροποίητα διακοσμητικά για το σπίτι ή το μαγαζί, εμπνευσμένα από τη φύση — ξύλινες πινακίδες, φωτιστικά, καθρέφτες και ανανέωση αντικειμένων με ξύλο, σχοινί, κανναβή, χαρτοπολτό και υλικά από το δάσος και τη θάλασσα.",
       logoUrl: null,
       mapsUrl: null,
-      ownerEmail: "dimos.is.dev+aggeliki@gmail.com",
+      ownerEmail: "demo.owner5@example.com",
       ownerPassword: demoPassword(
         "SEED_AGGELIKI_PASSWORD",
         "AggelikiDev2026!"
@@ -416,13 +416,13 @@ function seedSpecs(): BusinessSeedSpec[] {
     {
       businessName: "Ελένη - Εκπαιδεύτρια yoga",
       category: "Υγεία",
-      contactEmail: "dimos.is.dev+eleni@gmail.com",
+      contactEmail: "demo.owner6@example.com",
       contactPhone: "6900001006",
       description:
         "Ιδιαίτερα και ομαδικά μαθήματα yoga για αρχάριους και προχωρημένους, με έμφαση σε σωστή στάση σώματος, αναπνοές και ενδυνάμωση.",
       logoUrl: null,
       mapsUrl: null,
-      ownerEmail: "dimos.is.dev+eleni@gmail.com",
+      ownerEmail: "demo.owner6@example.com",
       ownerPassword: demoPassword("SEED_ELENI_PASSWORD", "EleniDev2026!"),
       photoUrl:
         "https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=1200&q=70",
